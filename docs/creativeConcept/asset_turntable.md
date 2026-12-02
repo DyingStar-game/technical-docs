@@ -38,8 +38,8 @@ model itself, open its `.glb`. Open the `.tscn` to check what the scene adds: co
 | Area | What it does |
 |---|---|
 | **Top bar** | Turn on/off and speed (left = other direction), back to 0°, Front / Side / Top / 3/4 views, **Frame**, **Guides**, **view mode**, **backdrop** |
-| **Lighting bar** | Lighting mode; in *Game* mode: the planet, the **height** of the sun and its **bearing**, shadows |
-| **Left** | The library's models, with search |
+| **Lighting bar** | Lighting mode; in *Game* mode: the planet, the **height** of the sun and its **bearing**, shadows; then the **LOD** picker and the **Decals** switch |
+| **Left** | The library's models, with search. Click: show it here; **double click**: open it in the editor; **right click**: copy its name or path, show it in the FileSystem; **Ctrl+C**: copy the name |
 | **Centre** | The 3D view |
 | **Right** | The **Inspector**: *Geometry*, *Materials*, *Textures*, *Quality* tabs |
 | **Bottom** | The **Validation** bar: status, comment, capture, history |
@@ -62,7 +62,8 @@ Go through it in this order. Each step catches a family of problems, explained i
 2. **Quality tab.** Read the issues, the most serious first. Fix the documented ones; discuss the provisional
    ones.
 3. **Faces** view, then **Normals**. Look for red faces and colour breaks.
-4. **Wireframe** view. Is the density even? Any long thin triangles? Any hidden geometry?
+4. **Wireframe** view. Is the density even? Any long thin triangles? Any hidden geometry? Then each level in the
+   **LOD** picker: none torn, each lighter than the one before.
 5. **UV checker** view. Squares the same size everywhere? Not stretched? Nothing reddish (outside 0–1)?
 6. **Materials** view. Is each surface using the material you think it uses? How many materials are there?
 7. **Game lighting**, turntable on, with the **sun at 35°**, then **5°** (sunset), then **-5°** (night).
@@ -106,6 +107,9 @@ a node in Blender changes the collisions and the normals.
   | LOD3 | ~5 % |
 
   - The *Geometry* tab lists the named levels and their triangle counts.
+  - The **LOD** picker (lighting bar) shows **one level alone**, at any distance: look at each one. A level that
+    is torn, holed or has the same count as the next one is a failed reduction. *LOD: as in the game* lets the
+    distance pick the level, with the asset's own visibility ranges.
   - A level that keeps almost everything gives nothing back.
   - The *Quality* tab also tells you when **Generate LODs** is ticked in the model's import settings.
 - **Faces** view: **blue** = front face, **red** = back face. A red patch seen from outside is a face turned
@@ -123,7 +127,10 @@ a node in Blender changes the collisions and the normals.
   turn. Here they are **stuck to the model**. The hues differ, but the defects show the same way.
   :::
 - **Wireframe** view: look for an even density, few long thin triangles, and no hidden geometry (a whole interior
-  nobody will ever see).
+  nobody will ever see). Only the asset turns to wires; the dimensions are hidden in this view so they do not
+  cover the lines (*Guides ▸ Dimensions* brings them back).
+- **Decals** switch (lighting bar): hides the logos and markings projected on the asset, to see the surface under
+  them.
 
 ### 3. UVs: textures that do not stretch
 
