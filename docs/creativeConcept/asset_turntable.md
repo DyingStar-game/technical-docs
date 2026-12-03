@@ -21,12 +21,24 @@ It never changes the model. Everything it shows is applied to a copy loaded for 
 
 ## Opening an asset
 
-- In the **Library** panel at the bottom of the editor, select a model or a 3D scene, then click
+- In the **Library** panel at the bottom of the editor, select a model, a 3D scene or a material, then click
   **Open in TurnTable**.
 - Or open the **TurnTable** tab at the top of the editor, between *Game* and *Script*, and pick the asset in the
   list on the left.
-  - The filter above the list shows models (`.glb`), scenes (`.tscn`) or both.
+  - The filter above the list shows models (`.glb`), scenes (`.tscn`), materials, or all of them.
   - Each name keeps its extension, so you can tell `crate.glb` from `crate.tscn`.
+- Or from **Blender**: *Dying Star ▸ Open in the TurnTable* exports the model and shows it here, starting Godot
+  if it is not open (see [Export to Godot](./3d_models.md#export-to-godot)).
+
+### A material
+
+A material (`.tres`, `.material`) is shown on the **commemorative bust**: rounded forms and sharp edges side by
+side, where a material shows how it takes the light on a curve and on an edge. The bust's own file is not
+changed, and the *Materials* and *Textures* tabs read the material on show. The *Quality* tab, the credit and the
+validation bar stay empty: they judge a model.
+
+The material follows the bust's UVs, not the tile size of the library (`physical_size_m`): judge its look here,
+not the scale of its pattern.
 
 :::tip Prefer the .glb
 A `.tscn` scene also loads the game scripts it uses, and those scripts are removed from the copy. To judge the
@@ -83,6 +95,9 @@ a node in Blender changes the collisions and the normals.
 
 - **Dimensions** (*Guides ▸ Dimensions*, *Geometry* tab): width, height and depth in metres. Compare them with the
   real object.
+- **A person beside it** (*Guides ▸ Human*): the game's astronaut, brought to **1.80 m**, stands on the floor next
+  to the asset. A door, a seat or a building is read against him at a glance. He is not part of the asset (he
+  counts in no tab) and stays in a capture when shown: switch him on for a presentation picture.
 - **Nodes not at scale 1** (*Geometry* tab): every entry is an *Apply ▸ All Transforms* that was forgotten in
   Blender.
 - **Origin** (*Guides ▸ Pivot*; *Geometry ▸ Origin from base centre*):
