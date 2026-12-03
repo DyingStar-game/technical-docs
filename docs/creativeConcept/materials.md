@@ -287,9 +287,7 @@ normal map.
 The normal map is the one input that will not accept a direct image. It has to
 reach the Principled through a **Normal Map** node, which decodes it into a
 vector. Plugged straight in, its RGB values are read as a direction and the
-surface renders wrong, in Blender as much as in Godot. The panel reports
-`Normal input goes through an unsupported node` rather than publishing a
-material that would look broken everywhere. The node lives under
+surface renders wrong, in Blender as much as in Godot. The node lives under
 *Add > Displacement > Normal Map*, or type its name into the Add search.
 
 ### No map is required
@@ -322,7 +320,10 @@ export reads as they are the wirings `material.json` says in full:
 - a flat colour **multiplied** over the albedo, which is a tint (below);
 - an occlusion map **multiplied** over any of those;
 - an image, one channel of a packed image (**Separate Color**), or a value set
-  by hand on *Roughness* and *Metallic*.
+  by hand on *Roughness* and *Metallic*;
+- a normal map through a **Normal Map** node at Strength 1, with or without a
+  height map bumped over it by a **Bump** node left at its default Strength and
+  Distance.
 
 Anything else on *Base Color*, *Roughness* or *Metallic* is node work, and the
 export **bakes** it: a wear mask blending two paints, a hue shift, a Color Ramp,
@@ -339,8 +340,24 @@ export, the panel lists each such input as `baked from the nodes at export`.
 - A bake needs **Object Mode**: in Edit Mode the export stops and says so.
 - An occlusion map multiplied over node work is baked into the albedo with the
   rest, since it can no longer be told apart from it.
-- The *Normal* input is not baked: wire the normal map through a **Normal Map**
-  node as described above.
+
+**Relief is baked into the normal map.** Whatever else bends the surface is
+node work too: a Bump node on a procedural texture (the grain of a paint), a
+Bump or a Normal Map node whose Strength or Distance was set by hand. The export
+bakes the relief as it is shaded into one tangent-space normal map, which Godot
+reads like any other, and publishes no `height` map beside it.
+
+**Bake size.** The maps are baked at the size of the largest image the material
+reads. A material with no image at all is baked at 1024 px; the panel shows a
+**Bake size** field as soon as something is to be baked. Two limits of a fully
+procedural material are worth knowing before choosing one:
+
+- Fine detail needs pixels. A 2 mm grain on a 1 m tile is 2 pixels wide at
+  1024 and 8 at 4096: under a few pixels it melts into an even surface.
+- A procedural texture does not repeat, so the baked map does not tile: its
+  edges show where the tile repeats, unless the pattern is fine and even enough
+  to hide them. Its coordinates are also baked flat: a pattern that wrapped an
+  object in 3D follows the UVs once it comes from the library.
 
 To tint a texture without a new image, wire the albedo into input A of a Mix
 node set to *Multiply* with *Factor* at 1, and pick the colour in B. The export
@@ -352,8 +369,8 @@ into a new albedo, which costs an image per colour.
 
 Nothing else set on the Principled travels: IOR, transmission, coat, sheen and
 the rest have no counterpart in the material Godot builds, and a material that
-relies on them looks different there. The **Displacement** output is not carried
-either.
+relies on them looks different there. The Material Output's **Displacement**
+is not carried either: relief that must travel goes on the *Normal* input.
 
 ### Tags
 
