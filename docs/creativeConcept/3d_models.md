@@ -86,11 +86,43 @@ The simplest rule: **textures live in the same folder as their `.blend`, or in a
 
 Once finished, export for Godot.
 
+#### In one click: the Dying Star menu
+
+With the [material library add-on](./materials.md#setup) enabled, Blender's top bar has a **Dying Star**
+menu, after *Help*:
+
+| Item | What it does |
+|---|---|
+| **Open in the TurnTable** | Exports the model, then shows it in the *TurnTable* tab of the Godot editor, with the library's materials on it. If Godot is not open on the project, it is started. |
+| **Export for Dying Star (Godot)** | Exports the model with the project's settings to its place in the game. |
+| **Export As… (Blender project preset)** | Opens Blender's glTF export dialog with the project's settings loaded, to export by hand somewhere else. |
+| **DyingStar Visual Settings** | A switch: Blender shows the frame as the game does (AgX, the game's exposure, its vertical field of view) and is lit by the sky and the sun of the TurnTable's *Game* lighting, followed live. A yellow banner at the top of the 3D view says it is on. Switched off, your own settings come back. |
+| **Viewport: EEVEE / Cycles** | The engine the 3D view uses while the switch is on: EEVEE (quick, close to what Godot draws) or Cycles (path traced, slower). |
+| **Export Rules (documentation)** | Opens this page. |
+
+The place of a model in the game is the place of its `.blend` in the sources:
+`assets_blender/props/crate/crate.blend` is exported to `assets/props/crate/crate.glb`. For a file that is
+not saved under `assets_blender/` yet, the menu opens the file browser there: save it where it belongs and
+the export goes on.
+
+The settings are those of the project's export preset, a file of the repository
+(`tools/blender_scripts/presets/export_scene.gltf/Godot_Export_Dying.py`). The add-on also installs it in
+Blender, where the export dialog lists it as **Godot Export Dying** under *Operator Presets*.
+
+When every material of the model comes from the shared library (`mat_…`), the images are left out of the
+`.glb`; otherwise they are exported with it, and the menu names the materials that are not from the library.
+
+*Open in the TurnTable* starts Godot from the **Godot Editor** path of the add-on's preferences
+(*Dying Star > Preferences…*). Left empty, it uses the `GODOT_BIN` environment variable, else the newest .NET
+editor found in a `Godot` folder beside the repository.
+
+#### By hand
+
 **`File > Export > glTF 2.0 (.glb/.gltf)`**
 
 Choose the format **glTF Binary (`.glb`)** (single file, everything packed in. Best for most use cases).
 
-
+Pick **Godot Export Dying** in *Operator Presets*, at the top of the settings panel, or set them yourself.
 This is the recommended Settings Panel:
 
 #### 🔵 Include
@@ -191,9 +223,11 @@ screens with it and the feed comes out hugely magnified, showing one corner of t
 See [Vehicle models](./vehicle_models.md) for the full screen recipe.
 :::
 
-#### Tip: Save as Export Preset
+#### The project's preset
 
-Once you've configured everything, click the **➕ operator preset button** at the top of the export panel to save these settings as a reusable preset (e.g., "Godot Export"). This avoids reconfiguring every time.
+These settings are saved once for everybody as the **Godot Export Dying** preset (see *In one click* above).
+To change them, change `tools/blender_scripts/presets/export_scene.gltf/Godot_Export_Dying.py` in a pull
+request, without the `op.filepath` line Blender writes in it: that one is the path of your last export.
 
 
 ## Import in Godot

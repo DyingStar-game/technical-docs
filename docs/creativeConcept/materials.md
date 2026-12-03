@@ -222,20 +222,18 @@ Models using a shared material need these glTF export settings:
 Do **not** use `Placeholder`: it drops the materials altogether, names
 included, and Godot has nothing left to resolve.
 
-Save these as an export preset (the `+` at the top of the glTF export panel) so
-nobody has to remember them.
+Nobody has to remember them: the add-on's **Dying Star** menu, in Blender's top
+bar, exports with them. **Export for Dying Star (Godot)** writes the model to its place
+in the game, and leaves the images out by itself when every material of the
+model is a library material. See
+[Export to Godot](./3d_models.md#export-to-godot).
 
-To share one rather than have everybody rebuild it, Blender writes the preset as
-a small `.py` beside its own configuration:
-
-| System | Path |
-| --- | --- |
-| Windows | `%APPDATA%\Blender Foundation\Blender\<version>\scripts\presets\operator\export_scene.gltf\` |
-| Linux | `~/.config/blender/<version>/scripts/presets/operator/export_scene.gltf/` |
-| macOS | `~/Library/Application Support/Blender/<version>/scripts/presets/operator/export_scene.gltf/` |
-
-Commit the file under `tools/blender_scripts/presets/` and copy it into that
-folder. The version segment has to match the Blender you run.
+The project's settings are one file of the repository, a Blender export preset:
+`tools/blender_scripts/presets/export_scene.gltf/Godot_Export_Dying.py`. The
+add-on reads it, and copies it into Blender's own preset folder when it is
+enabled, so the glTF export dialog lists it under *Operator Presets* as
+**Godot Export Dying**. A change to the project's export settings is a change to
+that file, in a pull request.
 
 ---
 
