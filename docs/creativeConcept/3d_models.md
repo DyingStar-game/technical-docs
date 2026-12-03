@@ -96,6 +96,8 @@ menu, after *Help*:
 | **Open in the TurnTable** | Exports the model, then shows it in the *TurnTable* tab of the Godot editor, with the library's materials on it. If Godot is not open on the project, it is started. |
 | **Export for Dying Star (Godot)** | Exports the model with the project's settings to its place in the game. |
 | **Export As… (Blender project preset)** | Opens Blender's glTF export dialog with the project's settings loaded, to export by hand somewhere else. |
+| **DyingStar Visual Settings** | A switch: Blender shows the frame as the game does (AgX, the game's exposure, its vertical field of view) and is lit by the sky and the sun of the TurnTable's *Game* lighting, followed live. A yellow banner at the top of the 3D view says it is on. Switched off, your own settings come back. |
+| **Viewport: EEVEE / Cycles** | The engine the 3D view uses while the switch is on: EEVEE (quick, close to what Godot draws) or Cycles (path traced, slower). |
 | **Export Rules (documentation)** | Opens this page. |
 
 The place of a model in the game is the place of its `.blend` in the sources:
