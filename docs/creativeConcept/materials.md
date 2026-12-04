@@ -426,9 +426,11 @@ request for one material:
    holding that material's folder alone. Your working copy, what you had staged
    and your current branch are not touched. Sent again after a correction, the
    folder is committed on top of the same branch.
-3. Push the branch and open the pull request with your own tool. The push
-   command (`git push -u origin materials/<id>`) and the pull request page are
-   in the clipboard; GitHub Desktop shows the branch too.
+3. It sends the branch to GitHub and opens the pull request page in the
+   browser, filled in: click **Create pull request**. Git for Windows signs you
+   in to GitHub the first time; an account that cannot write to the repository
+   is told to ask for access on the Discord, and the branch stays ready for the
+   next try.
 
 A model is exported with its materials published (see
 [Export to Godot](./3d_models.md#export-to-godot)): a material `mat_…` the
