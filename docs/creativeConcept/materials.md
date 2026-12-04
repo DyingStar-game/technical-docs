@@ -51,7 +51,8 @@ Publishing `mat_rock_granite_grey`, then using it on a model:
    `material.json` and `preview.jpg`, then rebuilds the asset library.
 2. **Command line**: `python tools/validate.py` tells you whether it would
    pass review, before anyone else has to look at it.
-3. **Godot**: **DyingStar ▸ Rebuild shared materials**. The folder gains
+3. **Godot** builds it on its own: the editor notices the new `material.json`
+   and runs **DyingStar ▸ Rebuild shared materials** for you. The folder gains
    `mat_rock_granite_grey.tres`, and a model imported before it existed is
    reimported so it picks the material up. Commit what it changed: a pull
    request whose library is out of date fails its checks.
@@ -545,8 +546,11 @@ of the editor's **DyingStar** menu.
 #### Building the resources
 
 **DyingStar ▸ Rebuild shared materials** turns every `material.json` into the
-`.tres` that sits beside it, inside the material's own folder: run it after
-adding or correcting a material. The resource is derived, like
+`.tres` that sits beside it, inside the material's own folder. The editor runs
+it on its own after a scan of the project's files when a `material.json` has no
+`.tres` yet, or a newer date than it (a material just published from Blender,
+or a pull), and before *Open in the TurnTable* shows a model; run it by hand
+after any other change. The resource is derived, like
 `materials_library.blend`: never edit it by hand. The work lives in
 `shared_material_builder.gd`; `build_shared_materials.gd` still runs the same
 thing from the script editor (*File > Run*, or Ctrl+Shift+X).
