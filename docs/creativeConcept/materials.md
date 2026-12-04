@@ -46,7 +46,7 @@ configured twice and nothing can disagree.
 Publishing `mat_rock_granite_grey`, then using it on a model:
 
 1. **Blender**: build the material, name it `mat_rock_granite_grey`, fill in
-   the library panel, **Export to Library**. This writes
+   the library panel, **Add to Library**. This writes
    `assets/_universe/_shared/materials/mat_rock_granite_grey/` with its maps,
    `material.json` and `preview.jpg`, then rebuilds the asset library.
 2. **Command line**: `python tools/validate.py` tells you whether it would
@@ -204,7 +204,7 @@ and the library would lose its point. To correct a published material, use
 
 On a linked material, the **Dying Star Library** panel shows what the library
 says of it, read from its `material.json`: display name, author, license, tags,
-tile size. The buttons that would change it (*Export to Library*, *Load from
+tile size. The buttons that would change it (*Add to Library*, *Load from
 Library*, *Detect Maps*, the tags) are off. On an appended one, the same fields
 are filled in and can be edited.
 
@@ -251,14 +251,20 @@ have been seen working in a shader graph at least once.
    [Naming pattern](#naming-pattern), the family segment is required. No
    texture is required, see [No map is required](#no-map-is-required)
 2. Open *Properties → Material → **Dying Star Library***
-3. Fill in display name, author, license, and at least one tag
+3. Fill in the display name, the author and at least one tag. The author is
+   picked as in the TurnTable's credit window: a **Discord member** (pseudo and
+   Discord id) or a **Third-party** site (site, author, page of the work). The
+   licence is CC0 (see [Licensing](#licensing))
 4. **Detect Maps** reads the node tree and fills in the real-world tile size
 5. If **Pack into ORM** appears next to it, the material still carries
    occlusion, roughness and metalness as three separate maps. One click merges
    them into one texture and rewires the graph. The button is absent when there
    is nothing to gain
-6. **Export to Library** validates, writes the files, generates the preview,
+6. **Add to Library** validates, writes the files, generates the preview,
    and rebuilds the Asset Browser library
+7. **Preview in TurnTable** (also a right click on the material in the Asset
+   Browser) shows it in Godot's TurnTable, on the commemorative bust; Godot
+   builds a newly added material before showing it
 
 Then commit: the new folder under
 `assets/_universe/_shared/materials/`, and the regenerated
@@ -409,7 +415,7 @@ which stays the only writer of a material folder.
 ### Sending a material to review
 
 **Send to Review…** (the *Dying Star* menu, a right click on the material in the
-Asset Browser, or the button under *Export to Library*) prepares the pull
+Asset Browser, or the button under *Add to Library*) prepares the pull
 request for one material:
 
 1. Open the project in Godot once after publishing: it builds the material's
@@ -737,6 +743,18 @@ schema rejects any other value for the last one: **AI-generated art is not
 accepted in this project**, and the manifest records that explicitly rather
 than relying on people remembering.
 
-For third-party materials, CC0 sources such as AmbientCG and Poly Haven are
-safe. Anything else needs its license checked before publishing, an AGPL
-project cannot absorb material of unknown origin.
+**The project's materials are CC0** (`"license": "CC0-1.0"`): the Blender
+add-on offers no other licence. For third-party textures, take them from CC0
+sources such as ambientCG and Poly Haven; anything else is not published.
+
+The `author` is a credit line, in the forms of the credit files (see
+[Credits](./credits.md)), so the Credits page shows it like any other asset:
+
+| Who | Line |
+| --- | --- |
+| A member of the Discord | `Discord - <pseudo> - <Discord id>` |
+| A third-party site | `<Site> - <author> - <URL of the work> - CC0 1.0` |
+
+An older manifest with a bare name (`"author": "AmbientCG"`) still shows on the
+Credits page; the panel shows it under *To fix (as written)* until it is put in
+one of the forms.
