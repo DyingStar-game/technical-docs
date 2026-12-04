@@ -406,6 +406,28 @@ as already in the library. To replace a map's pixels, write the new image under
 with the image node's folder icon. Publishing then goes through `export()`,
 which stays the only writer of a material folder.
 
+### Sending a material to review
+
+**Send to Review…** (the *Dying Star* menu, a right click on the material in the
+Asset Browser, or the button under *Export to Library*) prepares the pull
+request for one material:
+
+1. Open the project in Godot once after publishing: it builds the material's
+   `.tres` and imports its maps on its own. Until it has, Send to Review refuses,
+   since a pull request with an unbuilt library fails its checks.
+2. Send to Review makes a branch `materials/<id>` from the latest `develop`,
+   holding that material's folder alone. Your working copy, what you had staged
+   and your current branch are not touched. Sent again after a correction, the
+   folder is committed on top of the same branch.
+3. Push the branch and open the pull request with your own tool. The push
+   command (`git push -u origin materials/<id>`) and the pull request page are
+   in the clipboard; GitHub Desktop shows the branch too.
+
+A model is exported with its materials published (see
+[Export to Godot](./3d_models.md#export-to-godot)): a material `mat_…` the
+library does not hold yet is published by the export itself, so its textures are
+never shipped inside the model.
+
 ---
 
 ## How it works
