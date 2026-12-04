@@ -418,9 +418,10 @@ which stays the only writer of a material folder.
 Asset Browser, or the button under *Add to Library*) prepares the pull
 request for one material:
 
-1. Open the project in Godot once after publishing: it builds the material's
-   `.tres` and imports its maps on its own. Until it has, Send to Review refuses,
-   since a pull request with an unbuilt library fails its checks.
+1. Godot builds the material's `.tres` and imports its maps on its own when it
+   sees them; **Preview in TurnTable** makes it do so at once. Until it has,
+   Send to Review refuses, since a pull request with an unbuilt library fails its
+   checks.
 2. Send to Review makes a branch `materials/<id>` from the latest `develop`,
    holding that material's folder alone. Your working copy, what you had staged
    and your current branch are not touched. Sent again after a correction, the
