@@ -46,12 +46,13 @@ configured twice and nothing can disagree.
 Publishing `mat_rock_granite_grey`, then using it on a model:
 
 1. **Blender**: build the material, name it `mat_rock_granite_grey`, fill in
-   the library panel, **Export to Library**. This writes
+   the library panel, **Add to Library**. This writes
    `assets/_universe/_shared/materials/mat_rock_granite_grey/` with its maps,
    `material.json` and `preview.jpg`, then rebuilds the asset library.
 2. **Command line**: `python tools/validate.py` tells you whether it would
    pass review, before anyone else has to look at it.
-3. **Godot**: **DyingStar ▸ Rebuild shared materials**. The folder gains
+3. **Godot** builds it on its own: the editor notices the new `material.json`
+   and runs **DyingStar ▸ Rebuild shared materials** for you. The folder gains
    `mat_rock_granite_grey.tres`, and a model imported before it existed is
    reimported so it picks the material up. Commit what it changed: a pull
    request whose library is out of date fails its checks.
@@ -203,7 +204,7 @@ and the library would lose its point. To correct a published material, use
 
 On a linked material, the **Dying Star Library** panel shows what the library
 says of it, read from its `material.json`: display name, author, license, tags,
-tile size. The buttons that would change it (*Export to Library*, *Load from
+tile size. The buttons that would change it (*Add to Library*, *Load from
 Library*, *Detect Maps*, the tags) are off. On an appended one, the same fields
 are filled in and can be edited.
 
@@ -250,14 +251,20 @@ have been seen working in a shader graph at least once.
    [Naming pattern](#naming-pattern), the family segment is required. No
    texture is required, see [No map is required](#no-map-is-required)
 2. Open *Properties → Material → **Dying Star Library***
-3. Fill in display name, author, license, and at least one tag
+3. Fill in the display name, the author and at least one tag. The author is
+   picked as in the TurnTable's credit window: a **Discord member** (pseudo and
+   Discord id) or a **Third-party** site (site, author, page of the work). The
+   licence is CC0 (see [Licensing](#licensing))
 4. **Detect Maps** reads the node tree and fills in the real-world tile size
 5. If **Pack into ORM** appears next to it, the material still carries
    occlusion, roughness and metalness as three separate maps. One click merges
    them into one texture and rewires the graph. The button is absent when there
    is nothing to gain
-6. **Export to Library** validates, writes the files, generates the preview,
+6. **Add to Library** validates, writes the files, generates the preview,
    and rebuilds the Asset Browser library
+7. **Preview in TurnTable** (also a right click on the material in the Asset
+   Browser) shows it in Godot's TurnTable, on the commemorative bust; Godot
+   builds a newly added material before showing it
 
 Then commit: the new folder under
 `assets/_universe/_shared/materials/`, and the regenerated
@@ -405,6 +412,31 @@ as already in the library. To replace a map's pixels, write the new image under
 with the image node's folder icon. Publishing then goes through `export()`,
 which stays the only writer of a material folder.
 
+### Sending a material to review
+
+**Send to Review…** (the *Dying Star* menu, a right click on the material in the
+Asset Browser, or the button under *Add to Library*) prepares the pull
+request for one material:
+
+1. Godot builds the material's `.tres` and imports its maps on its own when it
+   sees them; **Preview in TurnTable** makes it do so at once. Until it has,
+   Send to Review refuses, since a pull request with an unbuilt library fails its
+   checks.
+2. Send to Review makes a branch `materials/<id>` from the latest `develop`,
+   holding that material's folder alone. Your working copy, what you had staged
+   and your current branch are not touched. Sent again after a correction, the
+   folder is committed on top of the same branch.
+3. It sends the branch to GitHub and opens the pull request page in the
+   browser, filled in: click **Create pull request**. Git for Windows signs you
+   in to GitHub the first time; an account that cannot write to the repository
+   is told to ask for access on the Discord, and the branch stays ready for the
+   next try.
+
+A model is exported with its materials published (see
+[Export to Godot](./3d_models.md#export-to-godot)): a material `mat_…` the
+library does not hold yet is published by the export itself, so its textures are
+never shipped inside the model.
+
 ---
 
 ## How it works
@@ -545,8 +577,11 @@ of the editor's **DyingStar** menu.
 #### Building the resources
 
 **DyingStar ▸ Rebuild shared materials** turns every `material.json` into the
-`.tres` that sits beside it, inside the material's own folder: run it after
-adding or correcting a material. The resource is derived, like
+`.tres` that sits beside it, inside the material's own folder. The editor runs
+it on its own after a scan of the project's files when a `material.json` has no
+`.tres` yet, or a newer date than it (a material just published from Blender,
+or a pull), and before *Open in the TurnTable* shows a model; run it by hand
+after any other change. The resource is derived, like
 `materials_library.blend`: never edit it by hand. The work lives in
 `shared_material_builder.gd`; `build_shared_materials.gd` still runs the same
 thing from the script editor (*File > Run*, or Ctrl+Shift+X).
@@ -711,6 +746,18 @@ schema rejects any other value for the last one: **AI-generated art is not
 accepted in this project**, and the manifest records that explicitly rather
 than relying on people remembering.
 
-For third-party materials, CC0 sources such as AmbientCG and Poly Haven are
-safe. Anything else needs its license checked before publishing, an AGPL
-project cannot absorb material of unknown origin.
+**The project's materials are CC0** (`"license": "CC0-1.0"`): the Blender
+add-on offers no other licence. For third-party textures, take them from CC0
+sources such as ambientCG and Poly Haven; anything else is not published.
+
+The `author` is a credit line, in the forms of the credit files (see
+[Credits](./credits.md)), so the Credits page shows it like any other asset:
+
+| Who | Line |
+| --- | --- |
+| A member of the Discord | `Discord - <pseudo> - <Discord id>` |
+| A third-party site | `<Site> - <author> - <URL of the work> - CC0 1.0` |
+
+An older manifest with a bare name (`"author": "AmbientCG"`) still shows on the
+Credits page; the panel shows it under *To fix (as written)* until it is put in
+one of the forms.
