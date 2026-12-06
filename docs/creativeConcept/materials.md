@@ -71,7 +71,8 @@ that uses it, and step 5 takes no configuration at all.
 
 > **Could this material be used on another model?**
 >
-> - **No**: model-specific. Nothing special to do, keep working as usual.
+> - **No**: model-specific. Name it after the model, `<model>_<what>`
+>   (`town_hall_glass` in `town_hall.glb`), and keep working as usual.
 > - **Yes**: it belongs in the shared library.
 
 A cockpit panel painted onto one ship's UV layout is model-specific. Tileable
@@ -81,6 +82,13 @@ concrete is not.
 
 The material is authored in Blender and exported inside the `.glb` with its
 textures. Godot imports it as part of the scene. No setup, no library.
+
+Its name starts with the model's file name: that name says the material belongs
+to this model alone. A model whose materials are neither in the library nor
+named so (`Material.001`, `Box01_1`, a `mat_…` the library does not hold) fails
+the game's tests (`test/unit/test_glb_materials.gd`). Left out: the
+planets' rocks and ground (each rock's baked textures are its own), the
+characters and the animation pack.
 
 ### Flow 2, shared library
 
@@ -555,6 +563,10 @@ the only writer of one.
 `tools/build_asset_library.py`. Never edit it by hand, never resolve a merge
 conflict on it, regenerate it instead. The addon does this automatically after
 an export; the **Rebuild Library** button does it on demand.
+
+It is the one `.blend` of the repository: the models' sources live on the
+team's Nextcloud ([3D models](./3d_models.md#where-the-sources-live-the-nextcloud)),
+and they link their materials from this file, so it stays at this exact place.
 
 ### Tiling scale
 
