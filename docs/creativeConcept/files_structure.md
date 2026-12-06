@@ -133,9 +133,15 @@ Inside we have 3D blender exported models (gltf files), textures...
 
 ## Organisation for Blender files
 
+The Blender sources are not in the game's repository: they live on the team's Nextcloud, in `3D-Assets/`,
+which mirrors `assets/` above (`3D-Assets/x/crate.blend` is the source of `assets/x/crate.glb`). See
+[3D models](./3d_models.md#where-the-sources-live-the-nextcloud) for the drafts, the kits and how a model is
+imported.
+
 ```
-- assets_blender/
-  - _wip/ (for models not yet ready to export)
+- 3D-Assets/ (on the Nextcloud)
+  - _wip/ (drafts, not ready to export: the same folders as _universe/, without _universe)
+  - _third_party/ (packs kept as they came, never imported)
   - _universe/
     - environment/
       - space/
@@ -177,9 +183,6 @@ Inside we have 3D blender exported models (gltf files), textures...
     - characters/
       - humanoids/
       - creatures/
-    - _shared/
-      - materials/
-      - hdri/
   - planets/
     - tarsis_4/
       - structures/
@@ -192,13 +195,12 @@ Inside we have 3D blender exported models (gltf files), textures...
         - props/
           - containers/
             - prop_water_cistern_aridis.blend
-        - _shared/
-          - materials/
 ```
 
-The inside of `_shared/materials/` follows its own layout, one folder per
-material holding a manifest, its maps and a preview. It is described on the
-[Materials](./materials.md) page.
+The shared materials stay in the repository: the library the sources link their materials from,
+`assets_blender/_universe/_shared/materials/materials_library.blend` (the one `.blend` of the repository),
+and one folder per material under `assets/_universe/_shared/materials/` holding a manifest, its maps and a
+preview. They are described on the [Materials](./materials.md) page.
 
 ## Naming convention
 
@@ -209,7 +211,7 @@ The pattern is: [category_prefix]_[descriptor]_[variant/size].[ext]
 | Category prefix | Short noun identifying the type | ship_, mine_, furn_, megastr_, city_, village_, house_, char_ |
 | Descriptor | snake_case, most specific noun first | freighter_class_a, entrance_large, table_wood_lg |
 | Variant/size | Optional suffix: sm/md/lg, a/b/c, v2, damaged | _sm, _a, _damaged |
-| Extension | .blend in source, .glb + optional .tscn/.tres in Godot | — |
+| Extension | .blend on the Nextcloud, .glb + optional .tscn/.tres in Godot | — |
 
 
 

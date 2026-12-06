@@ -59,7 +59,7 @@ model-specific materials.
 
 This is the procedure to manage textures:
 
-**When adding a texture the first time**, in the Shader Editor, add an *Image Texture* node → click *Open* → navigate to your `assets_blender/.../` folder and select the `.png` file there. Blender will store a relative path automatically as long as the `.blend` has already been saved once alongside the textures.
+**When adding a texture the first time**, in the Shader Editor, add an *Image Texture* node → click *Open* → navigate to the model's folder under `3D-Assets/` on the Nextcloud and select the `.png` file there. Blender will store a relative path automatically as long as the `.blend` has already been saved once alongside the textures.
 
 **Check a texture is external (not packed)**: look at the Image Texture node header. If you see a small floppy disk icon with a dot on it, the image is packed. If it shows just the filename, it's external.
 
@@ -67,7 +67,7 @@ This is the procedure to manage textures:
 
 1. Go to *File* → *External Data* → *Unpack Resources*
 2. Choose *"Write files to current directory"* (this places them next to the `.blend`)
-3. Then move them to your proper `assets_blender/…/` folder and re-link (see [Files Structure page](../files_structure))
+3. Then move them to the model's folder under `3D-Assets/` and re-link (see [Files Structure page](../files_structure))
 
 **To re-link a texture after moving it:** In the Image Texture node, click the folder icon next to the image name → navigate to the new path. Or use *File* → *External Data* → *Find Missing Files* to bulk-fix broken paths across all materials at once.
 
@@ -75,12 +75,49 @@ This is the procedure to manage textures:
 
 The simplest rule: **textures live in the same folder as their `.blend`, or in a subfolder of it**. For your structure that means:
 
-- assets_blender/structures/buildings/houses/
+- 3D-Assets/_universe/structures/buildings/houses/
   - house_colonial_2f.blend
   - tex_house_colonial_2f_albedo.png
   - tex_house_colonial_2f_normal.png
   - tex_house_colonial_2f_roughness.png
 
+
+### Where the sources live: the Nextcloud
+
+**No `.blend` is kept in the game's repository.** The Blender sources live on the team's Nextcloud, in the
+`3D-Assets/` folder, which mirrors the game's `assets/` folder. The repository keeps only what the game reads:
+the exported `.glb` and its credit `.txt`. A pull request that adds a `.blend` fails the *No .blend in the
+repository* check. The one exception is the material library,
+`assets_blender/_universe/_shared/materials/materials_library.blend` (see [Materials](./materials.md)): the
+sources link their materials from it.
+
+#### A model's journey, from draft to game
+
+1. **I work in `3D-Assets/_wip/`.** While the model is not ready, its file stays there. Free names, free
+   folders: it is your workshop, nobody picks from it. Use the same sub-folders as `_universe/` without the
+   `_universe` part (`_wip/props/containers/`): moving the file to its place later keeps its links.
+2. **It is ready: I put it at its place.** Move the file into `3D-Assets/`, at the same place as the model in
+   the game (`3D-Assets/_universe/props/containers/`). The file is named like the model: lowercase words and
+   numbers joined by underscores, a dot only inside a number, no version suffix.
+   ✅ `container_standard_a.blend`, `habitat_12x2.6.blend` ❌ `Container Standard.002.blend`, `crate-v2.blend`
+3. **One file = one asset of the game.** Several models worked on together live in a **kit**,
+   `something_kit.blend`, which is never exported: each model that goes into the game is saved in a file of
+   its own (*File* > *Save As*, then delete the other models from the copy).
+4. **The TurnTable sees it by itself.** In the Godot editor, the *TurnTable* tab's **To import (Nextcloud)**
+   list shows the ready models not exported yet. It skips `_wip/`, the kits and `_third_party/` (packs kept
+   as they came). A file whose name breaks the rule is listed with the reason it cannot be imported. The first
+   time the TurnTable opens, it asks where the Nextcloud is on your machine; the ⟳ button beside the search
+   reads the folder again.
+5. **One click: it is in the game.** Double-click it: Blender exports the `.glb` without a window, with the
+   project's settings, at the same place in the game's repository as on the Nextcloud.
+6. **No credit, no export.** You are asked who made the model, as a credit line: `Discord - <pseudo> -
+   <numeric Discord id>`, or `<Site> - <author> - <URL> - <licence>`. It is written as `<model>.txt` beside
+   the `.glb`.
+7. **Review.** The model then goes through review in the TurnTable (its post in the Discord forum of asset
+   reviews).
+
+From Blender, the **Dying Star** menu exports the open file the same way (below): it refuses a draft, a kit or
+a third-party pack, and asks for the credit in *Properties* > *Scene* > *Dying Star Model*.
 
 ### Export to Godot
 
@@ -101,9 +138,12 @@ menu, after *Help*:
 | **Export Rules (documentation)** | Opens this page. |
 
 The place of a model in the game is the place of its `.blend` in the sources:
-`assets_blender/props/crate/crate.blend` is exported to `assets/props/crate/crate.glb`. For a file that is
-not saved under `assets_blender/` yet, the menu opens the file browser there: save it where it belongs and
-the export goes on.
+`3D-Assets/props/crate/crate.blend` is exported to `assets/props/crate/crate.glb`. The add-on's preferences
+say where `3D-Assets/` is on your machine (**Model Sources**). For a file that is not saved under it yet, the
+menu opens the file browser there: save it where it belongs and the export goes on. A draft, a kit or a
+third-party pack is refused.
+
+The export asks who made the model when the game has no credit for it yet (step 6 above).
 
 The settings are those of the project's export preset, a file of the repository
 (`tools/blender_scripts/presets/export_scene.gltf/Godot_Export_Dying.py`). The add-on also installs it in
