@@ -1,4 +1,4 @@
-# Game Vision Document
+# GVD · Game Vision Document
 
 ## Qui sommes-nous ? 
 
