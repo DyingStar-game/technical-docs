@@ -1,0 +1,127 @@
+---
+slug: /
+title: DyingStar documentation
+sidebar_label: Home
+displayed_sidebar: docsSidebar
+hide_title: true
+hide_table_of_contents: true
+pagination_prev: null
+pagination_next: null
+---
+
+import Link from '@docusaurus/Link';
+
+<div className="ds-home">
+
+<header className="ds-home__head">
+  <p className="ds-eyebrow">DyingStar · Technical docs</p>
+  <h1>DyingStar documentation</h1>
+  <p className="ds-lede">
+    How the game is designed and how it is built, written by the teams who make it. Start with the three
+    reference documents, or open a team's section in the menu on the left.
+  </p>
+</header>
+
+<section className="ds-home__block ds-community" aria-label="Community">
+  <a className="ds-card ds-community__site" href="https://dyingstar-game.com" target="_blank" rel="noopener noreferrer">
+    <img src={require('@site/static/img/home/dyingstar-website.jpg').default} alt="The DyingStar website's home page" />
+    <span className="ds-community__text">
+      <span className="ds-tag">Website</span>
+      <strong>dyingstar-game.com</strong>
+      <span>The game, its news and how to play.</span>
+    </span>
+  </a>
+  <a className="ds-card ds-community__discord" href="https://discord.gg/t4ybBPwHaH" target="_blank" rel="noopener noreferrer">
+    <img src="/img/home/discord.svg" alt="" width="56" height="56" />
+    <span className="ds-community__text">
+      <span className="ds-tag">Discord</span>
+      <strong>Join the community</strong>
+      <span>Meet the teams, ask a question, find a task to pick up.</span>
+    </span>
+  </a>
+  <a className="ds-card ds-community__github" href="https://github.com/DyingStar-game" target="_blank" rel="noopener noreferrer">
+    <img src="/img/home/github.svg" alt="" width="56" height="56" />
+    <span className="ds-community__text">
+      <span className="ds-tag">GitHub</span>
+      <strong>DyingStar-game</strong>
+      <span>The game, its services and this documentation are open source.</span>
+    </span>
+  </a>
+</section>
+
+<section className="ds-home__block">
+  <h2>The reference documents</h2>
+  <div className="ds-cards ds-cards--refs">
+    <Link className="ds-card ds-card--ref" to="/docs/project/GVD/">
+      <span className="ds-tag">GVD</span>
+      <strong>Game Vision Document</strong>
+      <span>Who we are, what DyingStar is, and the vision every choice comes back to.</span>
+    </Link>
+    <Link className="ds-card ds-card--ref" to="/docs/project/GCD/introduction/">
+      <span className="ds-tag">GCD</span>
+      <strong>Game Conception Document</strong>
+      <span>The game as a project: description, production, market study, gameplays, art direction, level and mission design, vehicles, scope.</span>
+    </Link>
+    <Link className="ds-card ds-card--ref" to="/docs/project/GDD/introduction/">
+      <span className="ds-tag">GDD</span>
+      <strong>Game Design Document</strong>
+      <span>How the game works in detail: gameplay, game mechanics, narrative, worldbuilding, characters, vehicles, UI/UX.</span>
+    </Link>
+  </div>
+</section>
+
+<section className="ds-home__block">
+  <h2>The teams' sections</h2>
+  <div className="ds-cards">
+    <Link className="ds-card ds-team ds-team--web" to="/docs/web/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Web</span>
+      <span>The web team's tools, and how to add a page to this documentation.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--networkGame" to="/docs/networkGame/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Network Game</span>
+      <span>How multiplayer works: players, props, containers, collision layers.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--planetTech" to="/docs/planetTech/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Planet Tech</span>
+      <span>Planets: elevation from QGIS to the game, light and day/night, terrain pads.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--narrativeDesign" to="/docs/narrativeDesign/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Narrative Design</span>
+      <span>Factions and cultures, technologies, transports, equipment.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--gameDesign" to="/docs/gameDesign/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Game Design</span>
+      <span>The game's rules, starting with containers.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--creativeConcept" to="/docs/creativeConcept/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Creative Concept</span>
+      <span>3D models, materials, the asset library and turntable, credits.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--uiux" to="/docs/uiux/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />UI/UX</span>
+      <span>Controls and shortcuts, localization, play hints, VR.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--audio" to="/docs/audio/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Audio</span>
+      <span>Music, and the sounds of players, vehicles, props and surfaces.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--vFX" to="/docs/vFX/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />VFX</span>
+      <span>Ground and wind dust, minerals, neon signs, photocells.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--qaPlayTest" to="/docs/qaPlayTest/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />QA &amp; PlayTest</span>
+      <span>Testing the game and reporting a bug from inside it.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--cutsceneVideo" to="/docs/cutsceneVideo/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Cutscene &amp; Video</span>
+      <span>Cutscenes and videos.</span>
+    </Link>
+    <Link className="ds-card ds-team ds-team--wiki" to="/docs/project/usage_wiki/intro/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Wiki usage</span>
+      <span>How to use this wiki and write a page in it.</span>
+    </Link>
+  </div>
+</section>
+
+</div>

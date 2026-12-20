@@ -4,27 +4,578 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
-:root {
-  --ifm-color-primary: #ffba08;
-  --ifm-color-primary-dark: #edab00;
-  --ifm-color-primary-darker: #e0a100;
-  --ifm-color-primary-darkest: #b88500;
-  --ifm-color-primary-light: #ffc122;
-  --ifm-color-primary-lighter: #ffc52f;
-  --ifm-color-primary-lightest: #ffd057;
+/* Xolonium: the game's own font, the one of the ARES brand (SIL OFL 1.1, static/fonts/xolonium/OFL.txt).
+   Only a Regular exists, so it is never asked in bold (the browser would fake it). */
+@font-face {
+  font-family: 'Xolonium';
+  src: url('/fonts/xolonium/Xolonium-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+/* ── DyingStar look ───────────────────────────────────────────────────────────
+   The same dark, slightly cold ground as the DyingStar pages: one accent yellow,
+   Poppins (the website's font) for titles and labels, the system's own font for text, JetBrains Mono for code.
+   The site only has a dark mode (colorMode.disableSwitch), so :root and dark agree. */
+:root,
 [data-theme='dark'] {
-  --ifm-color-primary: #ffba08;
-  --ifm-color-primary-dark: #edab00;
-  --ifm-color-primary-darker: #e0a100;
-  --ifm-color-primary-darkest: #b88500;
-  --ifm-color-primary-light: #ffc122;
-  --ifm-color-primary-lighter: #ffc52f;
-  --ifm-color-primary-lightest: #ffd057;
-  --ifm-background-color: #151413;
+  --ds-bg: #0e1013;
+  --ds-side: #0b0d10;
+  --ds-panel: #161a1f;
+  --ds-raise: #1e232a;
+  --ds-line: #2b313a;
+  --ds-fg: #e7e9ec;
+  --ds-muted: #9aa4b0;
+  --ds-accent: #f3b52f;
+  --ds-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --ds-brand: 'Xolonium', 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --ds-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --ifm-color-primary: #f3b52f;
+  --ifm-color-primary-dark: #f1ab14;
+  --ifm-color-primary-darker: #e9a40d;
+  --ifm-color-primary-darkest: #c0870b;
+  --ifm-color-primary-light: #f5bf4a;
+  --ifm-color-primary-lighter: #f5c458;
+  --ifm-color-primary-lightest: #f8d281;
+
+  --ifm-background-color: var(--ds-bg);
+  --ifm-background-surface-color: var(--ds-side);
+  --ifm-color-content: var(--ds-fg);
+  --ifm-color-content-secondary: var(--ds-muted);
+  --ifm-font-color-base: var(--ds-fg);
+  --ifm-heading-color: var(--ds-fg);
+  --ifm-link-color: var(--ds-accent);
+  --ifm-hr-background-color: var(--ds-line);
+  --ifm-toc-border-color: var(--ds-line);
+  --ifm-table-border-color: var(--ds-line);
+  --ifm-color-emphasis-300: var(--ds-line);
+
+  --ifm-font-family-base: var(--ds-body);
+  --ifm-heading-font-family: var(--ds-display);
+  --ifm-font-family-monospace: var(--ds-mono);
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.6;
+  --ifm-heading-line-height: 1.15;
+  --ifm-global-radius: 10px;
+
+  --ifm-navbar-background-color: var(--ds-side);
+  --ifm-navbar-height: 3.75rem;
+  --ifm-navbar-link-color: var(--ds-muted);
+  --ifm-navbar-link-hover-color: var(--ds-fg);
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: var(--ds-side);
+
+  --doc-sidebar-width: 264px;
+  --ifm-menu-color: var(--ds-muted);
+  --ifm-menu-color-active: var(--ds-fg);
+  --ifm-menu-color-background-active: var(--ds-panel);
+  --ifm-menu-color-background-hover: var(--ds-panel);
+  --ifm-menu-link-padding-horizontal: 10px;
+  --ifm-menu-link-padding-vertical: 6px;
+
+  --ifm-code-background: var(--ds-raise);
+  --ifm-code-font-size: 90%;
+  --ifm-card-background-color: var(--ds-panel);
+  --docusaurus-highlighted-code-line-bg: rgba(243, 181, 47, 0.12);
+  color-scheme: dark;
+}
+
+/* Top bar: fixed, quiet, one line under it. */
+.navbar {
+  border-bottom: 1px solid var(--ds-line);
+}
+.navbar__title {
+  font: 400 16px/1.2 var(--ds-brand);
+  color: var(--ds-fg);
+}
+.navbar__link {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Left menu: the twelve sections, each folded under a small mono label. */
+.theme-doc-sidebar-container {
+  background: var(--ds-side);
+  border-right: 1px solid var(--ds-line) !important;
+}
+.theme-doc-sidebar-menu {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.menu {
+  padding: 22px 12px 24px !important;
+}
+.menu__link {
+  border-radius: 7px;
+}
+/* "Home", first in the menu, in the site's name style; the three reference documents under it,
+   as plain entries, and a line under the last one before the teams' sections. */
+.ds-sidebar-home {
+  margin-bottom: 4px;
+}
+.ds-sidebar-ref.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
+.ds-sidebar-ref > .menu__link {
+  font: 600 13.5px/1.3 var(--ds-display);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ds-fg);
+  padding-block: 7px;
+}
+.ds-sidebar-ref--last {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ds-line);
+}
+.ds-sidebar-home > .menu__link {
+  font: 700 17px/1.2 var(--ds-display);
+  color: var(--ds-fg);
+}
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  background: var(--ds-panel);
+}
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font: 600 12px/1.2 var(--ds-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+  padding-block: 10px;
+}
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link--active,
+.theme-doc-sidebar-item-category-level-1:not(.menu__list-item--collapsed) > .menu__list-item-collapsible > .menu__link {
+  color: var(--ds-accent);
+  background: transparent;
+}
+.menu__list .menu__list {
+  margin: 2px 0 6px 12px;
+  padding-left: 8px;
+  border-left: 1px solid var(--ds-line);
+}
+.menu__list-item-collapsible:hover {
+  background: var(--ds-panel);
+  border-radius: 7px;
+}
+
+/* Reading: display titles, muted secondary text, accent marks. */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-family: var(--ds-display);
+  text-wrap: balance;
+}
+.markdown h1 {
+  font-family: var(--ds-brand);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.markdown h2 {
+  font-family: var(--ds-brand);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+}
+.markdown h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.markdown blockquote {
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--ds-accent);
+  color: var(--ds-fg);
+  background: transparent;
+}
+.markdown li::marker {
+  color: var(--ds-muted);
+}
+.markdown ol > li::marker {
+  font-family: var(--ds-display);
+  font-weight: 600;
+  color: var(--ds-accent);
+}
+.markdown img {
+  border-radius: 10px;
+}
+
+/* Tables: mono header on a panel, thin lines. */
+.markdown table {
+  border-collapse: collapse;
+  font-size: 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+}
+/* On a wide screen the table fills its frame; on a phone it keeps Infima's sideways scroll. */
+@media (min-width: 997px) {
+  .markdown table {
+    display: table;
+    width: 100%;
+  }
+}
+.markdown table tr {
+  background: transparent;
+  border-top: 1px solid var(--ds-line);
+}
+.markdown table th,
+.markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--ds-line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.markdown table thead th {
+  font: 600 12px var(--ds-display);
+  letter-spacing: 0.04em;
+  color: var(--ds-muted);
+  background: var(--ds-panel);
+}
+
+/* Code: inline on a raised chip, blocks on a panel. */
+code {
+  border: 1px solid var(--ds-line);
+  border-radius: 6px;
+}
+.theme-code-block {
+  --prism-background-color: var(--ds-panel) !important;
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.theme-code-block code {
+  border: 0;
+}
+
+/* Callouts, cards, pager: panels with a thin border. */
+.theme-admonition {
+  background: var(--ds-panel);
+  border: 1px solid var(--ds-line);
+  border-left: 3px solid var(--ifm-alert-border-color);
+  box-shadow: none;
+  color: var(--ds-fg);
+}
+.pagination-nav__link,
+.card {
+  background: var(--ds-panel);
+  border: 1px solid var(--ds-line);
+}
+.pagination-nav__link:hover {
+  border-color: var(--ds-accent);
+}
+.pagination-nav__sublabel {
+  font: 600 11px/1 var(--ds-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+
+/* Breadcrumbs and the table of contents on the right: small and muted, the current entry in accent. */
+.breadcrumbs__link {
+  font-size: 13px;
+  color: var(--ds-muted);
+  background: transparent;
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--ds-fg);
+  background: var(--ds-panel);
+}
+.table-of-contents__link {
+  color: var(--ds-muted);
+  font-size: 13px;
+}
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--ds-accent);
+}
+
+/* Home page hero: the dark ground, not a yellow block. */
+.hero--primary {
+  --ifm-hero-background-color: var(--ds-bg);
+  --ifm-hero-text-color: var(--ds-fg);
+  border-bottom: 1px solid var(--ds-line);
+}
+.hero__title {
+  font-family: var(--ds-display);
+  font-weight: 700;
+}
+.hero__subtitle {
+  color: var(--ds-muted);
+}
+.button.button--secondary {
+  background: var(--ds-panel);
+  border-color: var(--ds-line);
+  color: var(--ds-fg);
+  font-weight: 600;
+}
+.button.button--secondary:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+
+.footer,
+.footer--dark {
+  --ifm-footer-background-color: var(--ds-side);
+  border-top: 1px solid var(--ds-line);
+}
+.footer__title {
+  font: 600 12px/1 var(--ds-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+.footer__link-item {
+  color: var(--ds-muted);
+}
+
+/* The search box in the top bar. */
+.navbar__search-input {
+  background: var(--ds-panel);
+  border: 1px solid var(--ds-line);
+  color: var(--ds-fg);
+  font-family: var(--ds-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+/* ── Home page (docs/index.mdx) ─────────────────────────────────────────────── */
+.ds-home {
+  display: grid;
+  gap: 48px;
+  padding-bottom: 24px;
+}
+.ds-home h1 {
+  margin: 0;
+}
+.ds-home h2 {
+  margin: 0 0 16px;
+}
+.ds-home__head {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+}
+.ds-home__head p {
+  margin: 0;
+}
+.ds-eyebrow,
+.ds-tag {
+  font: 600 12px/1 var(--ds-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+.ds-tag {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+.ds-lede {
+  font-size: 17px;
+  color: var(--ds-muted);
+}
+.ds-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.ds-cards--refs {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.ds-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px 18px;
+  background: var(--ds-panel);
+  border: 1px solid var(--ds-line);
+  border-radius: 10px;
+  color: var(--ds-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.ds-card:hover {
+  border-color: var(--ds-accent);
+  background: var(--ds-raise);
+  color: var(--ds-muted);
+  text-decoration: none;
+}
+.ds-card strong {
+  font: 700 17px/1.25 var(--ds-display);
+  color: var(--ds-fg);
+}
+.ds-card--ref {
+  padding: 20px 22px;
+}
+.ds-card--ref .ds-tag {
+  font-size: 13px;
+}
+
+/* Community: the website large on the left, Discord and GitHub stacked on the right. */
+.ds-community {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+.ds-community__site {
+  grid-row: span 2;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.ds-community__site img {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ds-line);
+  transition: transform 0.3s;
+}
+.ds-community__site:hover img {
+  transform: scale(1.02);
+}
+.ds-community__site .ds-community__text {
+  padding: 14px 20px 16px;
+}
+.ds-community__text {
+  display: grid;
+  gap: 6px;
+}
+.ds-community__discord,
+.ds-community__github {
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.ds-community__discord {
+  background: #5865f2;
+  border-color: #5865f2;
+}
+.ds-community__discord:hover {
+  background: #4752c4;
+  border-color: #fff;
+}
+.ds-community__discord .ds-tag,
+.ds-community__discord strong,
+.ds-community__discord span {
+  color: #fff;
+}
+.ds-community__discord img,
+.ds-community__github img {
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .ds-community {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .ds-community__site {
+    grid-row: auto;
+  }
+}
+
+/* The line above every page's title (src/theme/DocItem/Content). The date also sits there,
+   so the "Last updated" line at the bottom of the page is not repeated. */
+.ds-doc-eyebrow {
+  margin: 0 0 10px;
+}
+.theme-last-updated {
+  display: none;
+}
+
+/* ── Team icons (static/img/teams, Lucide, ISC) ──────────────────────────────
+   Each section carries ds-team--<folder>; the icon is a mask, so it takes the colour of the text. */
+.ds-team--home {
+  --ds-icon: url('/img/teams/home.svg');
+}
+.ds-team--wiki {
+  --ds-icon: url('/img/teams/wiki.svg');
+}
+.ds-team--gvd {
+  --ds-icon: url('/img/teams/gvd.svg');
+}
+.ds-team--gcd {
+  --ds-icon: url('/img/teams/gcd.svg');
+}
+.ds-team--gdd {
+  --ds-icon: url('/img/teams/gdd.svg');
+}
+.ds-team--web {
+  --ds-icon: url('/img/teams/web.svg');
+}
+.ds-team--networkGame {
+  --ds-icon: url('/img/teams/networkGame.svg');
+}
+.ds-team--planetTech {
+  --ds-icon: url('/img/teams/planetTech.svg');
+}
+.ds-team--narrativeDesign {
+  --ds-icon: url('/img/teams/narrativeDesign.svg');
+}
+.ds-team--gameDesign {
+  --ds-icon: url('/img/teams/gameDesign.svg');
+}
+.ds-team--creativeConcept {
+  --ds-icon: url('/img/teams/creativeConcept.svg');
+}
+.ds-team--uiux {
+  --ds-icon: url('/img/teams/uiux.svg');
+}
+.ds-team--audio {
+  --ds-icon: url('/img/teams/audio.svg');
+}
+.ds-team--vFX {
+  --ds-icon: url('/img/teams/vFX.svg');
+}
+.ds-team--qaPlayTest {
+  --ds-icon: url('/img/teams/qaPlayTest.svg');
+}
+.ds-team--cutsceneVideo {
+  --ds-icon: url('/img/teams/cutsceneVideo.svg');
+}
+.ds-icon,
+.ds-team > .menu__link::before,
+.ds-team > .menu__list-item-collapsible > .menu__link::before {
+  content: '';
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--ds-icon) center / contain no-repeat;
+  mask: var(--ds-icon) center / contain no-repeat;
+}
+.ds-team > .menu__link::before,
+.ds-team > .menu__list-item-collapsible > .menu__link::before {
+  margin-right: 10px;
+}
+.ds-team > .menu__list-item-collapsible > .menu__link,
+.ds-team > .menu__link {
+  display: flex;
+  align-items: center;
+}
+.ds-sidebar-home > .menu__link::before {
+  width: 18px;
+  height: 18px;
+}
+.ds-tag:has(.ds-icon) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ds-card .ds-icon {
+  width: 18px;
+  height: 18px;
 }
 
 /* ── Local search (@easyops-cn) UX tweaks ─────────────────────────────────────

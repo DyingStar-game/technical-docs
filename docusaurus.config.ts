@@ -60,6 +60,17 @@ const config: Config = {
       },
     ],
   ],
+  // The website's font, Poppins, for titles and labels; JetBrains Mono for code. Text uses the system font.
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap',
+      type: 'text/css',
+    },
+  ],
+  headTags: [
+    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
+  ],
   clientModules: ['./src/clientModules/searchEnhancements.js'],
   markdown: {
     mermaid: true,
@@ -106,6 +117,8 @@ const config: Config = {
           // Remove this to remove the "edit this page" links.
           editUrl:
             'https://github.com/DyingStar-game/technical-docs/tree/main/',
+          // The date of a page's last change, read from git (the deploy checks out the whole history).
+          showLastUpdateTime: true,
           sidebarItemsGenerator: async ({
             defaultSidebarItemsGenerator,
             ...args
@@ -206,90 +219,22 @@ const config: Config = {
       disableSwitch: true,
       respectPrefersColorScheme: false,
     },
+    docs: {
+      sidebar: {
+        // Opening a section folds the others, so the twelve names stay readable.
+        autoCollapseCategories: true,
+      },
+    },
     navbar: {
+      hideOnScroll: false,
       title: 'DyingStar - Technical Docs',
       logo: {
         alt: 'DyingStar - Technical Docs Logo',
         src: 'img/logo.svg',
+        href: '/docs/',
       },
+      // The sections live in the left menu (sidebars.ts); the bar on top keeps the way out and the search.
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'projectSidebar',
-          position: 'left',
-          label: 'Project',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'webSidebar',
-          position: 'left',
-          label: 'Web',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'networkGameSidebar',
-          position: 'left',
-          label: 'Network Game',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'planetTechSidebar',
-          position: 'left',
-          label: 'Planet Tech',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'narrativeDesignSidebar',
-          position: 'left',
-          label: 'Narrative Design',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'gameDesignSidebar',
-          position: 'left',
-          label: 'Game Design',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'creativeConceptSidebar',
-          position: 'left',
-          label: 'Creative Concept',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'uiuxSidebar',
-          position: 'left',
-          label: 'UI/UX',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'audioSidebar',
-          position: 'left',
-          label: 'Audio',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'vFXSidebar',
-          position: 'left',
-          label: 'VFX',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'qaPlayTestSidebar',
-          position: 'left',
-          label: 'QA & PlayTest',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'cutsceneVideoSidebar',
-          position: 'left',
-          label: 'Cutscene & Video',
-        },
-        //TODO: Uncomment this when we have multiple versions
-        // {
-        //   type: 'docsVersionDropdown',
-        //   position: 'right',
-        // },
         {
           href: 'https://dyingstar-game.com',
           label: 'Website',
@@ -298,6 +243,10 @@ const config: Config = {
         {
           href: 'https://github.com/DyingStar-game',
           label: 'GitHub',
+          position: 'right',
+        },
+        {
+          type: 'search',
           position: 'right',
         },
       ],
