@@ -510,6 +510,9 @@ code {
 .ds-team--gdd {
   --ds-icon: url('/img/teams/gdd.svg');
 }
+.ds-team--tools {
+  --ds-icon: url('/img/teams/tools.svg');
+}
 .ds-team--web {
   --ds-icon: url('/img/teams/web.svg');
 }
