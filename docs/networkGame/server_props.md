@@ -43,7 +43,8 @@ adds a **DyingStar** menu to the editor's **top menu bar** (right before *Help /
 | **Import server props from JSON…** | Pick a JSON (e.g. `startup_items.json`): every object is instantiated in the open scene under a **`dyingstarNetwork`** node, so you see and edit the real layout. |
 | **Export server props to JSON…** | Write the current network props back to a JSON — trimmed to the whitelisted properties of each type (see below). |
 | **Clear server props (build clean)** | Delete the `dyingstarNetwork` subtree, leaving the scene **clean for the build** (the layout is not shipped). |
-| **Update network definitions (GitHub)** | Fetch the full list of network type definitions (`type_def.json` files) from horizonserver's [`ds_genericprops/props`](https://github.com/DyingStar-game/horizonserver/tree/develop/ds_genericprops/props), and cache them locally. Import/Export need it (designers have no local Horizon) — it also runs **automatically when the editor starts**. |
+| **Update network definitions from horizonserver** | Copy the network type definitions (`type_def.json` files) from the `horizonserver` checkout next to the game's (`../horizonserver/ds_genericprops/props`) into `items_def/`. For those working on a new network type; greyed out when there is no local checkout. |
+| **Update network definitions from GitHub** | Fetch the same definitions from horizonserver's [`ds_genericprops/props`](https://github.com/DyingStar-game/horizonserver/tree/develop/ds_genericprops/props) on `develop`, into `items_def/`. Import/Export need definitions; the project ships a set, so run an update only when you need newer ones. Nothing is updated, or asked, when the editor starts. |
 | **View network definitions…** | Show the cached whitelists (which properties each type replicates). |
 
 ![The DyingStar menu in the editor menu bar, with its five server-props items](./static_files/server_props_menu.png)
@@ -137,7 +138,8 @@ editor-only noise, and a property you forgot to declare is dropped silently → 
 
 ## The round-trip, step by step
 
-1. **Update network definitions** (done automatically at editor start; re-run after adding a type).
+1. **Update network definitions** from the DyingStar menu, only if you added or changed a type (it never
+   runs by itself).
 2. Open the anchor scene (e.g. `sandbox_capital.tscn`) — its root carries the `uuid`.
 3. **Import** the JSON → the apartments, hangar and crates appear under `dyingstarNetwork`.
 4. Move / add / remove props visually — they are normal scene nodes now.
