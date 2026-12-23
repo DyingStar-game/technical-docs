@@ -95,7 +95,7 @@ a node in Blender changes the collisions and the normals.
 
 - **Dimensions** (*Guides ▸ Dimensions*, *Geometry* tab): width, height and depth in metres. Compare them with the
   real object.
-- **A person beside it** (*Guides ▸ Human*): the game's astronaut, brought to **1.80 m**, stands on the floor next
+- **A person beside it** (*Guides ▸ Human*): the game's standing man (`man_ddurieux.glb`), brought to **1.80 m**, stands on the floor next
   to the asset. A door, a seat or a building is read against him at a glance. He is not part of the asset (he
   counts in no tab) and stays in a capture when shown: switch him on for a presentation picture.
 - **Nodes not at scale 1** (*Geometry* tab): every entry is an *Apply ▸ All Transforms* that was forgotten in
