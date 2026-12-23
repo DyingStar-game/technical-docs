@@ -12,10 +12,12 @@ import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
  Create as many sidebars as you want.
  */
-// The teams' sections, in the order they are listed on the left. `icon` names the picture in
+// The sections, in the order they are listed on the left: Tools (getting started and the tools every team
+// shares) first, then the teams. `icon` names the picture in
 // static/img/teams (class ds-team--<icon>, src/css/custom.css). Wiki usage, about writing these
 // docs, comes last.
 const SECTIONS: { label: string; dirName: string; icon: string }[] = [
+  { label: 'Tools', dirName: 'tools', icon: 'tools' },
   { label: 'Web', dirName: 'web', icon: 'web' },
   { label: 'Network Game', dirName: 'networkGame', icon: 'networkGame' },
   { label: 'Planet Tech', dirName: 'planetTech', icon: 'planetTech' },

@@ -17,10 +17,46 @@ import Link from '@docusaurus/Link';
   <p className="ds-eyebrow">DyingStar · Technical docs</p>
   <h1>DyingStar documentation</h1>
   <p className="ds-lede">
-    How the game is designed and how it is built, written by the teams who make it. Start with the three
-    reference documents, or open a team's section in the menu on the left.
+    How the game is designed and how it is built, written by the teams who make it. New here? Start with
+    <Link to="/docs/tools/getting_started/">Getting started</Link>, then the three reference documents, or open a
+    team's section in the menu on the left.
   </p>
 </header>
+
+<section className="ds-home__block" aria-label="Join us">
+  <h2>Join us</h2>
+  <p className="ds-lede">
+    DyingStar is made by volunteers, and there is room for every skill: code, 3D, sound, writing, design,
+    testing. Nobody expects you to know everything on day one. Here is how to get on board.
+  </p>
+  <div className="ds-cards">
+    <a className="ds-card" href="https://discord.gg/K4a2mwwBAM" target="_blank" rel="noopener noreferrer">
+      <span className="ds-tag">Step 1</span>
+      <strong>Say hello on Discord</strong>
+      <span>Introduce yourself: what you like doing, what you would like to learn. The community is there.</span>
+    </a>
+    <Link className="ds-card" to="/docs/tools/getting_started/">
+      <span className="ds-tag">Step 2</span>
+      <strong>Pick a team</strong>
+      <span>Developers, 3D artists, level designers, testers… Getting started shows each path and what to install.</span>
+    </Link>
+    <Link className="ds-card" to="/docs/project/GVD/">
+      <span className="ds-tag">Step 3</span>
+      <strong>Read the vision</strong>
+      <span>The GVD is one page: what DyingStar is, and what every choice comes back to.</span>
+    </Link>
+    <a className="ds-card" href="https://discord.gg/K4a2mwwBAM" target="_blank" rel="noopener noreferrer">
+      <span className="ds-tag">Step 4</span>
+      <strong>Find a task</strong>
+      <span>Ask your team's leads on Discord: they tell you what is needed now.</span>
+    </a>
+    <Link className="ds-card" to="/docs/tools/overview/">
+      <span className="ds-tag">Step 5</span>
+      <strong>Build it and share it</strong>
+      <span>Work with the project's tools. How to hand in your work is agreed with your team on Discord.</span>
+    </Link>
+  </div>
+</section>
 
 <section className="ds-home__block ds-community" aria-label="Community">
   <a className="ds-card ds-community__site" href="https://dyingstar-game.com" target="_blank" rel="noopener noreferrer">
@@ -73,6 +109,10 @@ import Link from '@docusaurus/Link';
 <section className="ds-home__block">
   <h2>The teams' sections</h2>
   <div className="ds-cards">
+    <Link className="ds-card ds-team ds-team--tools" to="/docs/tools/getting_started/">
+      <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Tools</span>
+      <span>Getting started, and the tools every team shares: Nova, Avon, the DevPanel, Nextcloud, the TurnTable…</span>
+    </Link>
     <Link className="ds-card ds-team ds-team--web" to="/docs/web/intro/">
       <span className="ds-tag"><span className="ds-icon" aria-hidden="true" />Web</span>
       <span>The web team's tools, and how to add a page to this documentation.</span>
